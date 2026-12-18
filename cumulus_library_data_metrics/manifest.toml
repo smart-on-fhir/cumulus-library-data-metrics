@@ -39,105 +39,413 @@ files = [
 
 [[stages.metrics]]
 type = "export:counts"
-tables = [
-    "count_c_attachment_count_diagnosticreport",
-    "count_c_attachment_count_documentreference",
-    "count_c_content_type_use_diagnosticreport",
-    "count_c_content_type_use_documentreference",
-    "count_c_pt_count",
-    "count_c_pt_deceased_count",
-    "count_c_resource_count_allergyintolerance_month",
-    "count_c_resource_count_allergyintolerance_year",
-    "count_c_resource_count_condition_month",
-    "count_c_resource_count_condition_year",
-    "count_c_resource_count_device_all",
-    "count_c_resource_count_diagnosticreport_month",
-    "count_c_resource_count_diagnosticreport_year",
-    "count_c_resource_count_documentreference_month",
-    "count_c_resource_count_documentreference_year",
-    "count_c_resource_count_encounter_month",
-    "count_c_resource_count_encounter_year",
-    "count_c_resource_count_immunization_month",
-    "count_c_resource_count_immunization_year",
-    "count_c_resource_count_medication_all",
-    "count_c_resource_count_medicationrequest_month",
-    "count_c_resource_count_medicationrequest_year",
-    "count_c_resource_count_observation_month",
-    "count_c_resource_count_observation_year",
-    "count_c_resource_count_patient_all",
-    "count_c_resource_count_procedure_month",
-    "count_c_resource_count_procedure_year",
-    "count_c_system_use_allergyintolerance_code",
-    "count_c_system_use_condition_code",
-    "count_c_system_use_device_type",
-    "count_c_system_use_diagnosticreport_code",
-    "count_c_system_use_documentreference_type",
-    "count_c_system_use_encounter_class",
-    "count_c_system_use_encounter_type",
-    "count_c_system_use_immunization_vaccinecode",
-    "count_c_system_use_medication_code",
-    "count_c_system_use_medicationrequest_medicationcodeableconcept",
-    "count_c_system_use_observation_code",
-    "count_c_system_use_observation_valuecodeableconcept",
-    "count_c_system_use_procedure_code",
-    "count_c_us_core_v6_count_allergyintolerance_mandatory",
-    "count_c_us_core_v6_count_allergyintolerance_must_support",
-    "count_c_us_core_v6_count_condition_enc_mandatory",
-    "count_c_us_core_v6_count_condition_enc_must_support1",
-    "count_c_us_core_v6_count_condition_enc_must_support2",
-    "count_c_us_core_v6_count_condition_prob_mandatory",
-    "count_c_us_core_v6_count_condition_prob_must_support1",
-    "count_c_us_core_v6_count_condition_prob_must_support2",
-    "count_c_us_core_v6_count_diagnosticreport_lab_mandatory",
-    "count_c_us_core_v6_count_diagnosticreport_lab_must_support",
-    "count_c_us_core_v6_count_diagnosticreport_note_mandatory",
-    "count_c_us_core_v6_count_diagnosticreport_note_must_support1",
-    "count_c_us_core_v6_count_diagnosticreport_note_must_support2",
-    "count_c_us_core_v6_count_documentreference_mandatory1",
-    "count_c_us_core_v6_count_documentreference_mandatory2",
-    "count_c_us_core_v6_count_documentreference_must_support1",
-    "count_c_us_core_v6_count_documentreference_must_support2",
-    "count_c_us_core_v6_count_encounter_mandatory",
-    "count_c_us_core_v6_count_encounter_must_support1",
-    "count_c_us_core_v6_count_encounter_must_support2",
-    "count_c_us_core_v6_count_immunization_mandatory",
-    "count_c_us_core_v6_count_immunization_must_support",
-    "count_c_us_core_v6_count_medication_mandatory",
-    "count_c_us_core_v6_count_medication_must_support",
-    "count_c_us_core_v6_count_medicationrequest_mandatory1",
-    "count_c_us_core_v6_count_medicationrequest_mandatory2",
-    "count_c_us_core_v6_count_medicationrequest_must_support1",
-    "count_c_us_core_v6_count_medicationrequest_must_support2",
-    "count_c_us_core_v6_count_medicationrequest_must_support3",
-    "count_c_us_core_v6_count_observation_laboratory_mandatory1",
-    "count_c_us_core_v6_count_observation_laboratory_mandatory2",
-    "count_c_us_core_v6_count_observation_laboratory_must_support1",
-    "count_c_us_core_v6_count_observation_laboratory_must_support2",
-    "count_c_us_core_v6_count_observation_smoking_status_mandatory1",
-    "count_c_us_core_v6_count_observation_smoking_status_mandatory2",
-    "count_c_us_core_v6_count_observation_smoking_status_must_support",
-    "count_c_us_core_v6_count_observation_vital_signs_mandatory1",
-    "count_c_us_core_v6_count_observation_vital_signs_mandatory2",
-    "count_c_us_core_v6_count_observation_vital_signs_mandatory3",
-    "count_c_us_core_v6_count_observation_vital_signs_must_support",
-    "count_c_us_core_v6_count_patient_mandatory",
-    "count_c_us_core_v6_count_patient_must_support1",
-    "count_c_us_core_v6_count_patient_must_support2",
-    "count_c_us_core_v6_count_patient_must_support3",
-    "count_c_us_core_v6_count_procedure_mandatory",
-    "count_c_us_core_v6_count_procedure_must_support",
+# Note: toml restrictions require that dicts are on one line, excepting
+# multiline string breaks
+tables = [{name = "count_c_attachment_count_diagnosticreport", description = """This metric counts the attachment metadata inside a presentedForm element of a DiagnosticReport.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_attachment_count)
+        for more details."""},
+    {name = "count_c_attachment_count_documentreference",description = """This metric counts the attachment metadata inside a content element of of a DocumentReference. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_attachment_count)
+        for more details."""},
+    {name = "count_c_content_type_use_diagnosticreport",description = """This metric counts the type of attachment metadata inside a presentedForm element of of a DiagnosticReport. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_content_type_use)
+        for more details."""},
+    {name = "count_c_content_type_use_documentreference",description = """This metric counts the type of attachment metadata inside a content element of of a DocumentReference. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_content_type_use)
+        for more details."""},
+    {name = "count_c_pt_count",description = """This metric counts the metadata inside a Patient resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_pt_count)
+        for more details."""},
+    {name = "count_c_pt_deceased_count",description = """This metric counts the metadata inside a Patient resource, where that patient is marked as deceased. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_pt_deceased_count)
+        for more details."""},
+    {name = "count_c_resource_count_allergyintolerance_month",description = """This metric counts unique instances of the AllergyIntolerance resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_allergyintolerance_year",description = """This metric counts unique instances of the AllergyIntolerance resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_condition_month",description = """This metric counts unique instances of the Condition resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_condition_year",description = """This metric counts unique instances of the Condition resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_device_all",description = """This metric counts unique instances of the Device resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_diagnosticreport_month",description = """This metric counts unique instances of the DiagnosticReport resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_diagnosticreport_year",description = """This metric counts unique instances of the DiagnosticReport resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_documentreference_month",description = """This metric counts unique instances of the DocumentReference resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_documentreference_year",description = """This metric counts unique instances of the DocumentReference resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_encounter_month",description = """This metric counts unique instances of the Encounter resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_encounter_year",description = """This metric counts unique instances of the Encounter resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_immunization_month",description = """This metric counts unique instances of the Immunization resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_immunization_year",description = """This metric counts unique instances of the Immunization resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_medication_all",description = """This metric counts unique instances of the Medication resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_medicationrequest_month",description = """This metric counts unique instances of the MedicationRequest resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_medicationrequest_year",description = """This metric counts unique instances of the MedicationRequest resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_observation_month",description = """This metric counts unique instances of the Observation resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_observation_year",description = """This metric counts unique instances of the Observation resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_patient_all",description = """This metric counts unique instances of the Patient resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_procedure_month",description = """This metric counts unique instances of the Procedure resource by month. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_resource_count_procedure_year",description = """This metric counts unique instances of the Procedure resource by year. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resource_count)
+        for more details."""},
+    {name = "count_c_system_use_allergyintolerance_code",description = """This metric counts the usage of terminology systems in the code element of the AllergyIntolerance resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_condition_code",description = """This metric counts the usage of terminology systems in the code element of the Condition resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_device_type",description = """This metric counts the usage of terminology systems in the type element of the Device resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_diagnosticreport_code",description = """This metric counts the usage of terminology systems in the code element of the DiagnosticReport resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_documentreference_type",description = """This metric counts the usage of terminology systems in the type element of the DocumentReference resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_encounter_class",description = """This metric counts the usage of terminology systems in the class element of the Encounter resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_encounter_type",description = """This metric counts the usage of terminology systems in the type element of the Encounter resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_immunization_vaccinecode",description = """This metric counts the usage of terminology systems in the vaccineCode element of the Immunization resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_medication_code",description = """This metric counts the usage of terminology systems in the code element of the Medication resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_medicationrequest_medicationcodeableconcept",description = """This metric counts the usage of terminology systems in the medicationCodeableConcept element of the MedicationRequest resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_observation_code",description = """This metric counts the usage of terminology systems in the code element of the Observation resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_observation_valuecodeableconcept",description = """This metric counts the usage of terminology systems in the valuecodeableconcept element of the Observation resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_system_use_procedure_code",description = """This metric counts the usage of terminology systems in the code element of the Procedure resource. 
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_allergyintolerance_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the AllergyIntolerance resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_allergyintolerance_must_support",description = """This metric counts completeness of the US Core must support fields in the AllergyIntolerance resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_condition_enc_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the Condition resource which match the Condition Encounter Diagnosis profile.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_condition_enc_must_support1",description = """This metric counts completeness of the US Core must support fields in the Condition resource which match the Condition Encounter Diagnosis profile.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_condition_enc_must_support2",description = """This metric counts completeness of the US Core must support fields in the Condition resource which match the Condition Encounter Diagnosis profile.
+        It is the second of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_condition_prob_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the Condition resource which match the Condition Problems and Health Concerns profile.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_condition_prob_must_support1",description = """This metric counts completeness of the US Core must support fields in the Condition resource which match the Condition Problems and Health Concerns profile.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_condition_prob_must_support2",description = """This metric counts completeness of the US Core must support fields in the Condition resource which match the Condition Problems and Health Concerns profile.
+        It is the second of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_diagnosticreport_lab_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the DiagnosticReport resource which match the DiagnosticReport Lab profile.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_diagnosticreport_lab_must_support",description = """This metric counts completeness of the US Core must support fields in the DiagnosticReport resource which match the DiagnosticReport Lab profile.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_diagnosticreport_note_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the DiagnosticReport resource which match the DiagnosticReport Note profile.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_diagnosticreport_note_must_support1",description = """This metric counts completeness of the US Core must support fields in the DiagnosticReport resource which match the DiagnosticReport Note profile.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_diagnosticreport_note_must_support2",description = """This metric counts completeness of the US Core must support fields in the DiagnosticReport resource which match the DiagnosticReport Note profile.
+        It is the second of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_documentreference_mandatory1",description = """This metric counts completeness of the US Core mandatory fields in the DocumentReference resource.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_documentreference_mandatory2",description = """This metric counts completeness of the US Core mandatory fields in the DocumentReference resource.
+        It is the second of two tables (broken up for Cumulus Compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_documentreference_must_support1",description = """This metric counts completeness of the US Core must support fields in the DocumentReference resource.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_documentreference_must_support2",description = """This metric counts completeness of the US Core must support fields in the DocumentReference resource.
+        It is the second of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_encounter_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the Encounter resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_encounter_must_support1",description = """This metric counts completeness of the US Core must support fields in the Encounter resource.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_encounter_must_support2",description = """This metric counts completeness of the US Core must support fields in the Encounter resource.
+        It is the second of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_immunization_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the Immunization resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_immunization_must_support",description = """This metric counts completeness of the US Core must support fields in the Immunization resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_medication_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the Medication resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_medication_must_support",description = """This metric counts completeness of the US Core must support fields in the Medication resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_medicationrequest_mandatory1",description = """This metric counts completeness of the US Core mandatory fields in the MedicationRequest resource.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_medicationrequest_mandatory2",description = """This metric counts completeness of the US Core mandatory fields in the MedicationRequest resource.
+        It is the second of two tables (broken up for Cumulus Compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_medicationrequest_must_support1",description = """This metric counts completeness of the US Core must support fields in the MedicationRequest resource.
+        It is the first of three count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_medicationrequest_must_support2",description = """This metric counts completeness of the US Core must support fields in the MedicationRequest resource.
+        It is the second of three count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_medicationrequest_must_support3",description = """This metric counts completeness of the US Core must support fields in the MedicationRequest resource.
+        It is the third of three count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_laboratory_mandatory1",description = """This metric counts completeness of the US Core mandatory fields in the Medication resource.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_laboratory_mandatory2",description = """This metric counts completeness of the US Core mandatory fields in the Medication resource.
+        It is the second of two tables (broken up for Cumulus Compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_laboratory_must_support1",description = """This metric counts completeness of the US Core must support fields in the Observation resource with the Lab profile.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_laboratory_must_support2",description = """This metric counts completeness of the US Core must support fields in the Observation resource with the Lab profile.
+        It is the second of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_smoking_status_mandatory1",description = """This metric counts completeness of the US Core mandatory fields in the Observation resource with the Smoking Status profile.
+        It is the first of two count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_smoking_status_mandatory2",description = """This metric counts completeness of the US Core mandatory fields in the Observation resource with the Smoking Status profile.
+        It is the second of two tables (broken up for Cumulus Compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_smoking_status_must_support",description = """This metric counts completeness of the US Core must support fields in the Observation resource with the Smoking Status profile.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_vital_signs_mandatory1",description = """This metric counts completeness of the US Core mandatory fields in the Observation resource with the Vital Signs profile.
+        It is the first of three count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_vital_signs_mandatory2",description = """This metric counts completeness of the US Core mandatory fields in the Observation resource with the Vital Signs profile.
+        It is the second of three tables (broken up for Cumulus Compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_vital_signs_mandatory3",description = """This metric counts completeness of the US Core mandatory fields in the Observation resource with the Vital Signs profile.
+        It is the third of three tables (broken up for Cumulus Compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_observation_vital_signs_must_support",description = """This metric counts completeness of the US Core must support fields in the Observation resource with the Smoking Status profile.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_patient_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the Patient resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_patient_must_support1",description = """This metric counts completeness of the US Core must support fields in the Patient resource.
+        It is the first of three count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_patient_must_support2",description = """This metric counts completeness of the US Core must support fields in the Patient resource.
+        It is the second of three count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_patient_must_support3",description = """This metric counts completeness of the US Core must support fields in the Patient resource.
+        It is the third of three count tables (broken up for Cumulus compatibility).
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_procedure_mandatory",description = """This metric counts completeness of the US Core mandatory fields in the Procedure resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
+    {name = "count_c_us_core_v6_count_procedure_must_support",description = """This metric counts completeness of the US Core must support fields in the Procedure resource.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_us_core_v6_count)
+        for more details."""},
 ]
 
 [[stages.metrics]]
 type = "export:flat"
 tables = [
-    "c_resources_per_pt_summary",
-    "q_date_in_lifetime_summary",
-    "q_date_recent_summary",
-    "q_ref_target_pop_summary",
-    "q_ref_target_valid_summary",
-    "q_system_use_summary",
-    "q_valid_us_core_v6_summary",
+    {name = "c_resources_per_pt_summary",description = """This metric summarizes the distribution of unique resources per patient.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_resources_per_pt)
+        for more details."""},
+    {name = "q_date_in_lifetime_summary",description = """This metric estimates if the dates of patient events are correctly timestamped to be within their lifetime.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#q_date_in_lifetime)
+        for more details."""},
+    {name = "q_date_recent_summary",description = """This metric estimates if the dates of patient events are correctly timestamped to be within the recent past.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#q_date_recent)
+        for more details."""},
+    {name = "q_ref_target_pop_summary",description = """This metric calculates the percentage of resources of a specific type that have references to a valid patient reference populated.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#q_ref_target_pop)
+        for more details."""},
+    {name = "q_ref_target_valid_summary",description = """This metric calculates the percentage of resources of a specific type that have references to all other related references populated.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#q_ref_target_valid)
+        for more details."""},
+    {name = "q_system_use_summary",description = """This metric counts the terminology system of all resources.
+        See the 
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#c_system_use)
+        for more details."""},
+    {name = "q_valid_us_core_v6_summary",description = """This metric counts the percentage of resources for which the US Core V6 mandatory fields are populated
+        [metric definition](https://github.com/sync-for-science/qualifier/blob/master/metrics.md#q_valid_us_core_v6)
+        for more details."""},
 ]
 
 [[stages.metrics]]
