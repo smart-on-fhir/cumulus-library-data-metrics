@@ -31,12 +31,12 @@ jobs:
         run: |
           python -m pytest
 
-  lint:
+  lint-2:
     runs-on: ubuntu-latest
     steps:
       - run: echo "No check required; job is for orphaned CI task compatibility"
   
-  lint-2:
+  lint:
     uses: smart-on-fhir/smart-actions/.github/workflows/linting-template.yaml@main
     with:
       PYTHON_VERSION: "3.11"
