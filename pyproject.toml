@@ -28,8 +28,8 @@ include = [
     "LICENSE",
 ]
 
-[project.optional-dependencies]
-tests = [
+[dependency-groups]
+test = [
     "ddt",
     "pytest",
 ]
