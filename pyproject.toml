@@ -29,15 +29,14 @@ include = [
 ]
 
 [dependency-groups]
-test = [
-    "ddt",
-    "pytest",
-]
 dev = [
     "pre-commit",
     # Ruff is using minor versions for breaking changes until their 1.0 release.
     # See https://docs.astral.sh/ruff/versioning/
     "ruff < 0.18",  # keep in rough sync with .pre-commit-config.yaml
+    "ddt",
+    "pytest",
+    "pytest-cov",
 ]
 
 [tool.ruff]
