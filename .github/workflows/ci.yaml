@@ -12,12 +12,6 @@ concurrency:
 
 jobs:
   unittest:
-    name: unit tests
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "No check required; job is for orphaned CI task compatibility"
-  
-  unit-test:
     uses: smart-on-fhir/smart-actions/.github/workflows/unit-testing-template.yaml@main
     permissions:
       contents: read
@@ -27,13 +21,7 @@ jobs:
       PROJECT_NAME: cumulus_library_data_metrics
       THRESHOLD_ALL: .91
 
-
   lint:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "No check required; job is for orphaned CI task compatibility"
-  
-  formatting:
     uses: smart-on-fhir/smart-actions/.github/workflows/linting-template.yaml@main
     with:
       PYTHON_VERSION: "3.11"
